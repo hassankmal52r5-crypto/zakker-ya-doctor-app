@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2438d8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ذاكر">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<title>ذاكر يا دكتور</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="phone">
+  <main id="app" class="app-main"></main>
+  <nav id="tabbar" class="tabbar" aria-label="Main tabs">
+    <button type="button" class="tab" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="tab" data-tab="subjects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.5-1.6-3.8-2.4-7-2.2v13.4c3.2-.2 5.5.6 7 2.2 1.5-1.6 3.8-2.4 7-2.2V3.8c-3.2-.2-5.5.6-7 2.2Z"/><path d="M12 6v13.4"/></svg>
+      <span>My Subjects</span>
+    </button>
+    <button type="button" class="tab" data-tab="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-6"/><path d="M10 20V9"/><path d="M15 20v-9"/><path d="M20 20V5"/><path d="M3 20h18"/></svg>
+      <span>Progress</span>
+    </button>
+    <button type="button" class="tab" data-tab="account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
+      <span>My Account</span>
+    </button>
+  </nav>
+</div>
+
+<div id="tourOverlay" class="tour-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tour-card">
+    <div class="tour-kicker">Arabic guided tour</div>
+    <h2 id="tourTitle">Welcome</h2>
+    <div id="tourBody" class="tour-body"></div>
+    <div id="tourDots" class="tour-dots"></div>
+    <div class="tour-actions">
+      <button type="button" id="tourSkip" class="btn ghost">Skip tour</button>
+      <span class="tour-nav">
+        <button type="button" id="tourBack" class="btn soft">Back</button>
+        <button type="button" id="tourNext" class="btn primary">Next</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<noscript><p style="padding:20px;text-align:center">This study app needs JavaScript enabled.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+
+</body>
+</html>
